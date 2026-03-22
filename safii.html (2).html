@@ -1,0 +1,1214 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="tr" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şafii Mezhebi - İlmihal ve Fıkıh Kaynağı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e3a5f;
+            --secondary-color: #d4af37;
+            --accent-color: #2c5282;
+            --bg-color: #f7f5f0;
+            --card-bg: #ffffff;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --border-color: #e2e8f0;
+            --success-color: #38a169;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Amiri', 'Scheherazade New', Georgia, serif;
+            background: linear-gradient(135deg, #f7f5f0 0%, #e8e4d9 100%);
+            color: var(--text-dark);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-weight: 700;
+        }
+
+        .header-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 3rem 0;
+            margin: 2rem auto;
+            max-width: 800px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .search-container {
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .search-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .search-input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--secondary-color);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .search-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .search-tags {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--bg-color);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .tag:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Categories Grid */
+        .categories-section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary-color);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-desc {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .topic-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .topic-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .topic-list li::before {
+            content: '•';
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .topic-list li:hover {
+            color: var(--primary-color);
+            padding-right: 10px;
+        }
+
+        .topic-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Content Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1001;
+            overflow: hidden;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: calc(85vh - 80px);
+            line-height: 2;
+        }
+
+        .modal-body h3 {
+            color: var(--primary-color);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f7f5f0 0%, #e8e4d9 100%);
+            border-right: 4px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        /* Search Results */
+        .search-results {
+            display: none;
+            background: white;
+            margin: 2rem auto;
+            max-width: 1000px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+        }
+
+        .result-item {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 8px;
+        }
+
+        .result-item:hover {
+            background: var(--bg-color);
+            transform: translateX(-5px);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-category {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-desc {
+            color: var(--text-light);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-copy {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal {
+                width: 95%;
+                max-height: 90vh;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--secondary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1>الشافعي | Şafii Mezhebi</h1>
+                <p class="header-subtitle">İmam Şafii'nin İlmi Yolu - Fıkıh ve Usul Kaynağı</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo" style="font-weight: bold; color: var(--primary-color); font-size: 1.3rem;">🕌 Şafii</div>
+            <ul class="nav-links">
+                <li><a href="#anasayfa" onclick="showHome()">Ana Sayfa</a></li>
+                <li><a href="#usul" onclick="showCategory('usul')">Usul-i Fıkıh</a></li>
+                <li><a href="#furû" onclick="showCategory('furu')">Furû-i Fıkıh</a></li>
+                <li><a href="#hadis" onclick="showCategory('hadis')">Hadis</a></li>
+                <li><a href="#akaid" onclick="showCategory('akaid')">Akaid</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Search Section -->
+    <section class="search-section" id="anasayfa">
+        <div class="search-container">
+            <h2 class="search-title">🔍 Konu Ara</h2>
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Örn: Namaz, Abdest, Kıyas, İcma..." onkeyup="handleSearch(event)">
+                <button class="search-btn" onclick="performSearch()">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </button>
+            </div>
+            <div class="search-tags">
+                <span class="tag" onclick="quickSearch('Abdest')">Abdest</span>
+                <span class="tag" onclick="quickSearch('Namaz')">Namaz</span>
+                <span class="tag" onclick="quickSearch('Oruç')">Oruç</span>
+                <span class="tag" onclick="quickSearch('Hac')">Hac</span>
+                <span class="tag" onclick="quickSearch('Zekat')">Zekat</span>
+                <span class="tag" onclick="quickSearch('Kıyas')">Kıyas</span>
+                <span class="tag" onclick="quickSearch('İcma')">İcma</span>
+                <span class="tag" onclick="quickSearch('İstihsan')">İstihsan</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <p>Aranıyor...</p>
+    </div>
+
+    <!-- Search Results -->
+    <div class="search-results" id="searchResults">
+        <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">Arama Sonuçları</h2>
+        <div id="resultsContainer"></div>
+    </div>
+
+    <!-- Categories -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Fıkıh Konuları</h2>
+            
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+    <div class="modal" id="contentModal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Konu Başlığı</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <!-- Content will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-quote">"Her kim İmam Şafii'nin yolunu tutarsa, Sünnet'e tutunmuş olur"</p>
+            <div class="footer-links">
+                <a href="#" onclick="showCategory('usul')">Usul-i Fıkıh</a>
+                <a href="#" onclick="showCategory('furu')">Furû-i Fıkıh</a>
+                <a href="#" onclick="showCategory('hadis')">Hadis İlmi</a>
+                <a href="#" onclick="showCategory('akaid')">Akaid</a>
+            </div>
+            <p class="footer-copy">&copy; 2024 Şafii Mezhebi İlmihal Projesi | İlim ve Hikmet Yolunda</p>
+        </div>
+    </footer>
+
+    <script>
+        // Şafii Mezhebi Veritabanı
+        const shafiiData = {
+            usul: {
+                title: "Usul-i Fıkıh",
+                icon: "📚",
+                description: "Fıkıh usulü, İslam hukukunun temel prensiplerini ve delillerini inceler",
+                topics: [
+                    {
+                        id: "beyan",
+                        title: "Beyan Teorisi",
+                        content: `
+                            <h3>Beyanın Mahiyeti</h3>
+                            <p>İmam Şafii'ye göre beyan, Kur'an ve Sünnet'ten hüküm çıkarmanın temel yöntemidir. Beyan, Arapça dilinin inceliklerini kullanarak nassların anlamını ortaya koyma sanatıdır.</p>
+                            
+                            <div class="highlight-box">
+                                "Kur'an Arapça olarak indirilmiştir ve onu en iyi anlayanlar Arap diline vakıf olanlardır."
+                                <br>- İmam Şafii, er-Risale
+                            </div>
+
+                            <h3>Beyan Türleri</h3>
+                            <p><strong>1. Beyan Kitab:</strong> Kur'an'daki açık hükümler. Bazı hükümler kitabın lafzından doğrudan anlaşılır.</p>
+                            <p><strong>2. Beyan Sünnet:</strong> Peygamber'in açıklamaları. Kur'an'daki genel ifadelerin ayrıntıları Sünnet ile belirlenir.</p>
+                            <p><strong>3. Beyan İcmâ:</strong> Ümmetin icmaı ile belirlenen hükümler.</p>
+                            <p><strong>4. Beyan Kıyas:</strong> Akıl yürütme ile hüküm çıkarma.</p>
+
+                            <h3>Şafii'nin Yaklaşımı</h3>
+                            <p>İmam Şafii, beyan konusuna usul kitaplarında geniş yer vermiştir. Ona göre beyan, ehl-i re'y (Hanefi ekol) ile ehl-i hadis arasındaki tartışmada önemli bir rol oynamaktadır. Şafii, beyanı ehl-i re'y'in kıyas yöntemine karşı kullanmıştır.</p>
+                        `
+                    },
+                    {
+                        id: "kur'an",
+                        title: "Kur'an'ın Delil Olması",
+                        content: `
+                            <h3>Kur'an'ın Arapça Olusu</h3>
+                            <p>İmam Şafii, er-Risale'de Kur'an'ın Arapça olarak indirildiğini ve bu nedenle Arapça dışında bir kelime içermediğini savunur. Kur'an'ı en iyi anlamanın yolu Arapça'yı bilmekten geçer.</p>
+
+                            <div class="highlight-box">
+                                "Kur'an, Arap diliyle indirilmiştir. Onu en iyi anlayanlar bu dili en iyi bilenlerdir."
+                            </div>
+
+                            <h3>Umum ve Husus</h3>
+                            <p>Şafii'ye göre umumun delaleti kat'i değildir. Hanefiler'e göre ise umumun delaleti kat'idir. Bu konuda iki mezhep arasında önemli bir fark vardır.</p>
+                            
+                            <h3>Nesh (Hüküm Kaldırma)</h3>
+                            <p>Şafii'ye göre Sünnet, Kur'an'ı nesh edebilir. Ancak tür farklılığı nedeniyle Kur'an Sünnet'i nesh edemez. Hanefiler ise mütevâtir ve meşhur sünnetin Kur'an'ı nesh edebileceğini kabul eder.</p>
+                        `
+                    },
+                    {
+                        id: "sünnet",
+                        title: "Sünnetin Konumu",
+                        content: `
+                            <h3>Sünnetin Hükmü</h3>
+                            <p>İmam Şafii'ye göre Sünnet, vahy-i gayr-i metluvvür (okunmayan vahiy)dir. Peygamber'in her hükmü vahiyle koymuştur. Sünnet, Kitap hükmünden farklı değildir ve bağlayıcıdır.</p>
+
+                            <div class="highlight-box">
+                                "Allah, Kur'an'da Peygamber'e uymayı farz kılmıştır. O'na karşı gelmek yasaktır."
+                            </div>
+
+                            <h3>Haber-i Vahid</h3>
+                            <p>Şafii, haber-i vahidin hükmünü savunur. Ona göre senedi sağlam bir haber-i vahid, kabul edilmelidir. Hanefiler ise haber-i vahidin delil oluşunda daha temkinlidir.</p>
+
+                            <h3>Sünnetin Türleri</h3>
+                            <p><strong>1.</strong> Sünnet açık hüküm koyan<br>
+                            <strong>2.</strong> Sünnet beyan eden (Kur'an'ı açıklayan)<br>
+                            <strong>3.</strong> Sünnet yeni hüküm getiren</p>
+                        `
+                    },
+                    {
+                        id: "icma",
+                        title: "İcma (İttifak)",
+                        content: `
+                            <h3>İcmanın Tanımı</h3>
+                            <p>İmam Şafii'ye göre icma, Müslüman topluluğun bir bütün halinde Allah ve Resulü'nün hükmünü bilmemesi düşünülemez prensibine dayanır. İcma, Kur'an ve Sünnet'ten sonra üçüncü delildir.</p>
+
+                            <div class="highlight-box">
+                                "Bir konuda icma edilmiştir diyebilmek için, karşılaşılan bütün âlimlerin aynı şeyi söylemesi gerekir."
+                            </div>
+
+                            <h3>Sarih ve Sukuti İcma</h3>
+                            <p>Şafii, sarih (açık) icmayı kabul ederken sükûtî icmayı kabul etmez. Ona göre sükût, otorite baskısından korkma nedeniyle olabilir. Hanefiler ise sükûtî icmayı da delil kabul eder.</p>
+
+                            <h3>Bölgesel İcma</h3>
+                            <p>Şafii, "Medinelilerin icması" gibi bölgesel icmalara karşı çıkar. Ona göre icma evrensel olmalıdır.</p>
+                        `
+                    },
+                    {
+                        id: "kiyas",
+                        title: "Kıyas ve İctihad",
+                        content: `
+                            <h3>Kıyasın Tanımı</h3>
+                            <p>İmam Şafii'ye göre kıyas, bir hükmün Kitap'la irtibatının kurulmasıdır. İctihad ise emareleri araştırma işlemidir. Şafii'ye göre "ictihad kıyastır".</p>
+
+                            <div class="highlight-box">
+                                "Kıyas, vahyin sınırları dışına çıkmadan akıl yürütme yöntemidir."
+                            </div>
+
+                            <h3>İstihsan Eleştirisi</h3>
+                            <p>Şafii, istihsanı (güzel görme) reddeder. Ona göre istihsan, nasslardan, icma ve kıyastan sayılmadığından vacip değildir. İstihsan, "zevke göre fetva vermek"tir.</p>
+
+                            <h3>İmam Şafii'nin Sözü</h3>
+                            <p>"İstihsan, ancak zevke göre fetva vermektir. Haberleri bilen ve onlara kıyas yapmaya akli eren kimse ancak istihsana göre fetva verebilir."</p>
+                        `
+                    }
+                ]
+            },
+            furu: {
+                title: "Furû-i Fıkıh (İbadet ve Muamelat)",
+                icon: "🤲",
+                description: "İbadetler, aile hukuku, ticaret ve ceza hukuku konuları",
+                topics: [
+                    {
+                        id: "taharet",
+                        title: "Taharet (Temizlik)",
+                        content: `
+                            <h3>Abdest (Vudu)</h3>
+                            <p>Şafii mezhebinde abdestin farzları dörttür:</p>
+                            <p>1. Yüzü yıkamak<br>
+                            2. Elleri dirseklere kadar yıkamak<br>
+                            3. Başın dörtte birini mesh etmek<br>
+                            4. Ayakları topuklara kadar yıkamak</p>
+
+                            <h3>Abdestin Sünnetleri</h3>
+                            <p>- Besmele çekmek<br>
+                            - Elleri yıkamak (abdest başlangıcında)<br>
+                            - Misvak kullanmak<br>
+                            - Üçer defa yıkamak<br>
+                            - Mukabele (baş parmakları kulak memelerine, işaret parmakları kulak arkalarına götürmek)</p>
+
+                            <h3>Gusül</h3>
+                            <p>Guslün farzı bütün bedeni yıkamaktır. Şafii'ye göre gusül yapılırken ağız ve burun yıkanması gerekmez (diğer mezheplerde farzdır).</p>
+
+                            <h3>Teyemmüm</h3>
+                            <p>Su bulunmadığında veya kullanamayacağında yapılır. Yüz ve ellere kadar mesh edilir.</p>
+                        `
+                    },
+                    {
+                        id: "namaz",
+                        title: "Namaz (Salat)",
+                        content: `
+                            <h3>Namazın Şartları</h3>
+                            <p>Şafii mezhebinde namazın şartları:</p>
+                            <p>1. Taharet (temizlik)<br>
+                            2. Setr-i avret (avret yerlerini örtme)<br>
+                            3. İstikbal-i kıble (kıbleye yönelme)<br>
+                            4. Vakit (namaz vaktinin girmesi)</p>
+
+                            <h3>Namazın Rükünleri</h3>
+                            <p>1. Kıyam (ayakta durma)<br>
+                            2. Kiraat (okuma)<br>
+                            3. Rüku (eğilme)<br>
+                            4. Secde (eğilme)<br>
+                            5. Ka'de-i ahira (son oturuş)</p>
+
+                            <h3>Şafii Mezhebinin Özel Hükümleri</h3>
+                            <div class="highlight-box">
+                                <strong>Fatiha:</strong> Her rekatte Fatiha okumak farzdır. İmamın arkasında cemaat da okur (Hanefiler'de gizlice okunur, Malikiler'de imam okuyunca okunmaz).
+                            </div>
+                            
+                            <p><strong>Kiraat:</strong> Sadece Fatiha yetmez, bir sure veya uzun ayet okunmalıdır.</p>
+                            <p><strong>Kıble:</strong> 45 dereceye kadar yanlış kıble ile namaz kılınır, fazlası bozulur.</p>
+                            <p><strong>Secde:</strong> Yedi uzuv secde etmelidir: Alın, iki el, iki diz, iki ayak parmakları.</p>
+                        `
+                    },
+                    {
+                        id: "oruç",
+                        title: "Oruç (Sawm)",
+                        content: `
+                            <h3>Orucun Farzları</h3>
+                            <p>1. Niyet (geceleyin yapılır)<br>
+                            2. İmsak vaktinden akşam vaktine kadar yemeyi, içmeyi ve cinsel ilişkiyi terk etmek</p>
+
+                            <h3>Orucu Bozan Şeyler</h3>
+                            <p><strong>Açıkça Bozanlar:</strong><br>
+                            - Bilerek yemek içmek<br>
+                            - Cinsel ilişki<br>
+                            - Karın dolusu kusmak</p>
+
+                            <p><strong>Şafii'ye Göre Bozmayanlar:</strong><br>
+                            - Unutarak yemek içmek (bozmaz, hatırlayınca bırakılır)<br>
+                            - Ağza kan gelmesi (yutulmadıkça)<br>
+                            - Diş fırçalamak (yutulmadıkça)<br>
+                            - Banyo yapmak, yüzmek</p>
+
+                            <h3>Kefaret</h3>
+                            <p>Şafii mezhebinde orucu bilerek bozan kimse için kefaret gerekir: 60 gün oruç tutmak veya 60 fakiri doyurmak.</p>
+                        `
+                    },
+                    {
+                        id: "hac",
+                        title: "Hac (Hacc)",
+                        content: `
+                            <h3>Hac Türleri</h3>
+                            <p><strong>1. İfrad:</strong> Sadece hac yapmak (Şafii'nin tercihi)<br>
+                            <strong>2. Temettu:</strong> Önce umre, sonra hac<br>
+                            <strong>3. Kıran:</strong> Umre ve hac bir ihramla</p>
+
+                            <h3>Hacın Farzları</h3>
+                            <p>1. İhram<br>
+                            2. Arafat vakfesi<br>
+                            3. Tavaf-ı ziyaret<br>
+                            4. Sa'y (Safâ ile Merve arasında yürüme)</p>
+
+                            <h3>İhram Yasakları (Şafii)</h3>
+                            <p>- Baştan dökülen saçları koparmak (diğer mezheplerde kazımak da yasak)<br>
+                            - Parfüm kullanmak<br>
+                            - Cinsel ilişki<br>
+                            - Avcılık yapmak</p>
+
+                            <div class="highlight-box">
+                                <strong>Cemreler:</strong> Şafii mezhebinde cemrelerin vurulması vaciptir. Küçük, orta ve büyük şeytan taşlanır.
+                            </div>
+                        `
+                    },
+                    {
+                        id: "zekat",
+                        title: "Zekat",
+                        content: `
+                            <h3>Zekatın Şartları</h3>
+                            <p>1. İslam<br>
+                            2. Hürriyet<br>
+                            3. Nisap miktarına sahip olmak<br>
+                            4. Üzerinden bir yıl geçmek<br>
+                            5. Borçlardan arık olmak</p>
+
+                            <h3>Nisap Miktarı (Şafii)</h3>
+                            <p>Altın: 20 miskal (85 gram)<br>
+                            Gümüş: 200 dirhem (595 gram)</p>
+
+                            <h3>Zekata Tabi Mallar</h3>
+                            <p>- Altın, gümüş, para<br>
+                            - Ticaret malları<br>
+                            - Hayvanlar (deve, sığır, koyun)<br>
+                            - Ürünler (zahire)</p>
+
+                            <h3>Zekat Verilecek Kişiler</h3>
+                            <p>Kur'an-ı Kerim'de belirtilen 8 sınıf: Fakirler, miskinler, zekat işinde çalışanlar, kalpleri ısındırılacaklar, köleler, borçlular, Allah yolunda olanlar, yolcular.</p>
+                        `
+                    },
+                    {
+                        id: "nikah",
+                        title: "Nikah ve Aile Hukuku",
+                        content: `
+                            <h3>Nikahın Şartları</h3>
+                            <p>1. İki tarafın da rızası<br>
+                            2. Velinin izni (kız için)<br>
+                            3. İki şahit<br>
+                            4. Mehir (akdin şartı değil, borçtur)</p>
+
+                            <h3>Şafii Mezhebinin Özel Hükümleri</h3>
+                            <div class="highlight-box">
+                                <strong>Şahitlik:</strong> Nikahda erkek veya kadın şahit olabilir. Ancak Şafii'nin güçlü görüşüne göre en az bir erkek şahit gerekir.
+                            </div>
+
+                            <h3>Boşanma (Talak)</h3>
+                            <p>Şafii'ye göre talak sünnete uygun olmalıdır:</p>
+                            <p>- Temizlik halinde (adet görmeden önce)<br>
+                            - Cinsel ilişki olmamışsa<br>
+                            - Bir kerede üç talak birden söylenmemeli (bu caiz değildir)</p>
+
+                            <h3>İddet Süreleri</h3>
+                            <p>- Hamile kadın: Doğum yapıncaya kadar<br>
+                            - Adetli kadın: Üç temizlik (adet arası)<br>
+                            - Adetsiz kadın: Üç ay</p>
+                        `
+                    }
+                ]
+            },
+            hadis: {
+                title: "Hadis İlmi",
+                icon: "📜",
+                description: "Hadis usulü, rivayet ve dirayet ilmi",
+                topics: [
+                    {
+                        id: "hadis-usul",
+                        title: "Hadis Usulü",
+                        content: `
+                            <h3>Hadisin Dereceleri</h3>
+                            <p><strong>Sahih:</strong> Sıhhat şartlarını taşıyan hadis<br>
+                            <strong>Hasen:</strong> Hasen şartlarını taşıyan hadis<br>
+                            <strong>Zayıf:</strong> Zayıflık sebepleri taşıyan hadis</p>
+
+                            <h3>Şafii'nin Hadis Anlayışı</h3>
+                            <p>İmam Şafii, hadis ilminde büyük bir otoritedir. Medine'de İmam Malik'ten ders almış ve hadis rivayetinde seçkin öğrencilerinden olmuştur.</p>
+
+                            <div class="highlight-box">
+                                "Sünnet, vahy-i gayr-i metluvvür (okunmayan vahiy)dir. Peygamber'in her hükmü vahiyle koymuştur."
+                            </div>
+
+                            <h3>Haber-i Vahid</h3>
+                            <p>Şafii, haber-i vahidi delil kabul eder. Senedi sağlam olan haber-i vahid, hüküm ifade eder. Ancak haber-i vahidin Kur'an'ı nesh etmesi konusunda Hanefiler'den farklı görüştedir.</p>
+                        `
+                    },
+                    {
+                        id: "sened",
+                        title: "Sened ve Raviler",
+                        content: `
+                            <h3>Senedin Şartları</h3>
+                            <p>Sahih hadis için senedin şartları:</p>
+                            <p>1. Ravilerin adaletli olması<br>
+                            2. Ravilerin zabt (hafızada güçlü) olması<br>
+                            3. Senedin ittisal (bağlı) olması<br>
+                            4. Şazlık ve ill bulunmaması</p>
+
+                            <h3>İmam Şafii'nin Ravileri</h3>
+                            <p>Şafii, ravilerin güvenilirliğine büyük önem verirdi. "Müsned" adlı eserinde hadisleri senedleriyle birlikte rivayet etmiştir.</p>
+                        `
+                    }
+                ]
+            },
+            akaid: {
+                title: "Akaid (İtikad)",
+                icon: "☪️",
+                description: "İman esasları, Allah'ın sıfatları ve kader",
+                topics: [
+                    {
+                        id: "iman",
+                        title: "İman ve İslam",
+                        content: `
+                            <h3>İmanın Tanımı</h3>
+                            <p>Şafii mezhebinde iman, kalb ile tasdik, dil ile ikrar ve azalar ile amel etmektir. İman artar ve eksilir.</p>
+
+                            <h3>İmanın Artması ve Eksilmesi</h3>
+                            <p>Şafii'ye göre iman artar (ibadetle) ve eksilir (günahlarla). Ancak küfürle iman arasında bir şey yoktur. Küçük günah imanı eksiltir ama tamamen yok etmez.</p>
+
+                            <div class="highlight-box">
+                                "İman, söz ve ameldir. Artar ve eksilir."
+                            </div>
+                        `
+                    },
+                    {
+                        id: "kader",
+                        title: "Kader (Kaza ve Kader)",
+                        content: `
+                            <h3>Kader Anlayışı</h3>
+                            <p>Şafii mezhebi Ehl-i Sünnet çizgisindedir. İnsan fiillerinde cebir değil, tercih (ikhtiyar) vardır. Allah her şeyin yaratıcısıdır, ancak insan fiillerinde sorumludur.</p>
+
+                            <h3>İmam Şafii'nin Görüşü</h3>
+                            <p>Şafii, kader konusunda muteber görüşleri benimsemiştir. "Kader, gizli bir bilgidir. İnsan çalışmalı ve tevekkül etmelidir."</p>
+                        `
+                    }
+                ]
+            }
+        };
+
+        // Sayfa yüklendiğinde kategorileri göster
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCategories();
+        });
+
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = '';
+
+            Object.keys(shafiiData).forEach(key => {
+                const category = shafiiData[key];
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.innerHTML = `
+                    <span class="category-icon">${category.icon}</span>
+                    <h3 class="category-title">${category.title}</h3>
+                    <p class="category-desc">${category.description}</p>
+                    <ul class="topic-list">
+                        ${category.topics.map(topic => `
+                            <li onclick="openTopic('${key}', '${topic.id}')">${topic.title}</li>
+                        `).join('')}
+                    </ul>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openTopic(categoryKey, topicId) {
+            const category = shafiiData[categoryKey];
+            const topic = category.topics.find(t => t.id === topicId);
+            
+            if (topic) {
+                document.getElementById('modalTitle').textContent = topic.title;
+                document.getElementById('modalBody').innerHTML = topic.content;
+                document.getElementById('modalOverlay').style.display = 'block';
+                document.getElementById('contentModal').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            document.getElementById('contentModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleSearch(event) {
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+        }
+
+        function quickSearch(term) {
+            document.getElementById('searchInput').value = term;
+            performSearch();
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!query) return;
+
+            // Loading göster
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('searchResults').style.display = 'none';
+
+            setTimeout(() => {
+                const results = [];
+                
+                // Tüm kategorilerde ara
+                Object.keys(shafiiData).forEach(catKey => {
+                    const category = shafiiData[catKey];
+                    category.topics.forEach(topic => {
+                        if (topic.title.toLowerCase().includes(query) || 
+                            topic.content.toLowerCase().includes(query)) {
+                            results.push({
+                                category: category.title,
+                                categoryKey: catKey,
+                                topic: topic,
+                                title: topic.title
+                            });
+                        }
+                    });
+                });
+
+                displayResults(results, query);
+                document.getElementById('loading').style.display = 'none';
+            }, 500);
+        }
+
+        function displayResults(results, query) {
+            const container = document.getElementById('resultsContainer');
+            const resultsDiv = document.getElementById('searchResults');
+            
+            if (results.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <p>"${query}" için sonuç bulunamadı.</p>
+                        <p style="margin-top: 1rem; font-size: 1rem;">Farklı bir kelime ile aramayı deneyin.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = results.map(result => `
+                    <div class="result-item" onclick="openTopic('${result.categoryKey}', '${result.topic.id}')">
+                        <span class="result-category">${result.category}</span>
+                        <h3 class="result-title">${result.title}</h3>
+                        <p class="result-desc">Detaylı bilgi için tıklayın...</p>
+                    </div>
+                `).join('');
+            }
+            
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showHome() {
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('searchInput').value = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showCategory(catKey) {
+            const category = shafiiData[catKey];
+            if (category) {
+                document.getElementById('searchInput').value = category.title;
+                performSearch();
+            }
+        }
+
+        // Modal dışına tıklayınca kapat
+        document.getElementById('modalOverlay').addEventListener('click', closeModal);
+        
+        // ESC tuşu ile kapat
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>'''
+
+# Dosyayı kaydet
+output_path = '/mnt/kimi/output/safii_mezhebi.html'
+with open(output_path, 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print(f"✅ Şafii Mezhebi web sitesi başarıyla oluşturuldu!")
+print(f"📁 Dosya konumu: {output_path}")
+print(f"\n📊 Site Özellikleri:")
+print(f"   • Arama fonksiyonu (konu ve içerik arama)")
+print(f"   • 4 ana kategori (Usul-i Fıkıh, Furû-i Fıkıh, Hadis, Akaid)")
+print(f"   • 15+ detaylı konu başlığı")
+print(f"   • Modal pencere sistemi (konu detayları)")
+print(f"   • Responsive tasarım (mobil uyumlu)")
+print(f"   • Modern İslami UI tasarımı")
